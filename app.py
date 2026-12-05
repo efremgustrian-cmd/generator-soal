@@ -7,7 +7,7 @@ from dotenv import load_dotenv
 load_dotenv()  # membaca file .env (untuk lokal)
 
 # ---------- Konfigurasi ----------
-MODEL = "llama-3.3-70b-versatile"   # cek daftar model terbaru di console.groq.com
+MODEL = "openai/gpt-oss-120b"   # cek daftar model terbaru di console.groq.com
 MAX_CHARS = 12000                   # batas teks agar tidak melebihi limit token
 
 st.set_page_config(page_title="Asisten Pembuat Soal", page_icon="📝", layout="wide")
@@ -74,6 +74,7 @@ st.markdown("""
 2. Tempel ringkasan materi **atau** unggah file PDF.
 3. Klik **Generate Soal** dan tunggu hasilnya.
 """)
+st.caption(f"Key terbaca: {(get_api_key() or 'KOSONG')[:8]}... (panjang: {len(get_api_key() or '')})")
 
 tab_input, tab_info = st.tabs(["📥 Input Materi", "ℹ️ Tentang Aplikasi"])
 
